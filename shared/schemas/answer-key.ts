@@ -38,7 +38,7 @@ const answerKeyCaseSchema = z
   })
   .refine(
     (c) => c.conditions.every((condition) => condition.id.startsWith('clue:') === (condition.clue !== undefined)),
-    { message: 'Clue conditions, and only clue conditions, carry clue text.' },
+    { error: 'Clue conditions, and only clue conditions, carry clue text.' },
   )
 export type AnswerKeyCase = z.infer<typeof answerKeyCaseSchema>
 
